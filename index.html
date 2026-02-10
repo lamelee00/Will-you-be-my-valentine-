@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>14 февраля 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #FFDAB9;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Arial', sans-serif;
+    }
+
+    /* Падающие сердечки */
+    .heart {
+        position: absolute;
+        top: -20px;
+        color: #A12312;
+        font-size: 40px; /* было 20 */
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-20px);
+        }
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+    /* Центральная карточка */
+    .card {
+        background: #F5C79F;
+        padding: 30px;
+        border-radius: 25px;
+        text-align: center;
+        max-width: 420px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    .card p {
+        font-size: 16px;
+        line-height: 1.5;
+        color: #A12312;      /* изменено */
+        font-weight: 500;    /* чуть жирнее */
+        margin-bottom: 25px;
+    }
+
+    /* Кнопка-сердце */
+    .music-btn {
+        width: 35px;        /* было 70 */
+        height: 35px;
+        background: #A12312;
+        position: relative;
+        transform: rotate(-45deg);
+        margin: 0 auto;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .music-btn:hover {
+        transform: scale(1.1) rotate(-45deg);
+    }
+
+    .music-btn::before,
+    .music-btn::after {
+        content: "";
+        width: 35px;
+        height: 35px;
+        background: #A12312;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .music-btn::before {
+        top: -17.5px;
+        left: 0;
+    }
+
+    .music-btn::after {
+        left: 17.5px;
+        top: 0;
+    }
+
+    iframe {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <p>
+        с 14 февраля, мой самый любимый мальчик ♡<br><br>
+        я наслаждаюсь каждым мигом с тобой и люблю тебя таким каким ты есть<br><br>
+        с тобой я чувствую себя под защитой и очень любимой, ты мое чудо<br><br>
+        ценю, уважаю и люблю тебя, руслан<br><br>
+        <b>will you be my valentine? ♡</b>
+    </p>
+
+    <div class="music-btn" onclick="playMusic()"></div>
+</div>
+
+<iframe id="player"
+src="https://www.youtube.com/embed/2pB8xVjD5U0?enablejsapi=1"
+allow="autoplay">
+</iframe>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '♥';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 30 + 25) + 'px'; /* больше */
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    let played = false;
+    function playMusic() {
+        if (!played) {
+            const iframe = document.getElementById('player');
+            iframe.src += "&autoplay=1";
+            played = true;
+        }
+    }
+</script>
+
+</body>
+</html>
